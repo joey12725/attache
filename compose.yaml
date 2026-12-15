@@ -1,0 +1,19 @@
+name: attache-lab
+services:
+  attache:
+    build:
+      context: .
+      target: runtime
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 25s
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:mode=1777,nosuid,nodev
+    volumes:
+      - checkpoints:/data
+volumes:
+  checkpoints: {}

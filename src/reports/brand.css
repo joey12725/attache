@@ -1,0 +1,85 @@
+.signature {
+  position: absolute;
+  z-index: 4;
+  bottom: 8%;
+  left: 3.5%;
+  width: 29%;
+  height: 11.5cqw;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.brand {
+  position: relative;
+  font:
+    900 italic 4.5cqw/1 Outfit,
+    sans-serif;
+  letter-spacing: -0.28cqw;
+  width: 100%;
+  height: 100%;
+  color: #fffbff;
+  isolation: isolate;
+  filter: drop-shadow(0.14cqw 0.24cqw 0 #170e37) drop-shadow(0 0.3cqw 0.65cqw #140f3366);
+}
+.brand span,
+.brand b {
+  position: absolute;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.89cqw #271a4a;
+}
+.brand span {
+  top: 12%;
+  left: 3%;
+  text-shadow: 0 0.12cqw 0.1cqw #ffd5f6;
+}
+.brand i {
+  position: absolute;
+  top: 114%;
+  font:
+    780 italic 1.8cqw/1 Outfit,
+    sans-serif;
+  letter-spacing: -0.08cqw;
+  right: 33%;
+  color: #9bfbff;
+  -webkit-text-stroke: 0.6cqw #271a4a;
+}
+.brand b {
+  font:
+    400 6.3cqw/1 Pacifico,
+    cursive;
+  letter-spacing: -0.19cqw;
+  left: 51%;
+  top: 40%;
+  color: #ff99da;
+  text-shadow: 0 0.17cqw 0 #ff6bb7;
+}
+.flourish {
+  position: absolute;
+  width: 80%;
+  bottom: 0;
+  left: 2%;
+  z-index: -1;
+}
+.star {
+  position: absolute;
+  line-height: 0;
+  color: #ffffe2;
+  filter: drop-shadow(0 0 0.29cqw #ff99d0);
+}
+.s1 {
+  top: 24%;
+  right: 2%;
+  width: 9%;
+  color: #ffe08d;
+}
+.s2 {
+  top: 9%;
+  right: 10%;
+  width: 5%;
+}
+.s3 {
+  top: 55%;
+  left: 5%;
+  width: 7%;
+  color: #ffb8f1;
+}

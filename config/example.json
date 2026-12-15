@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "mode": "fixture",
+  "profile": {
+    "name": "Attaché",
+    "timeZone": "America/Menominee",
+    "principalRef": "fixture:owner",
+    "soulRef": "fixture:soul"
+  },
+  "required": ["memory", "plane"],
+  "bindings": {
+    "memory": "fixture:memory",
+    "plane": "fixture:plane",
+    "t3": "fixture:t3",
+    "composio": "fixture:composio",
+    "keystore": "fixture:infisical",
+    "provider": "fixture:codex-proxy",
+    "home": "fixture:home",
+    "realtime": "fixture:voice",
+    "media": "fixture:media"
+  },
+  "models": { "astra": "astra", "sol": "sol", "luna": "luna", "fallback": "disabled" },
+  "routing": {
+    "discord": { "policy": "routed", "default": "astra", "priority": "auto" },
+    "t3": { "policy": "routed", "default": "astra", "priority": "auto" },
+    "scheduled": {
+      "policy": "fixed",
+      "default": "luna",
+      "judgment": "sol",
+      "deny": ["astra"],
+      "priority": "off"
+    },
+    "quick": { "policy": "local", "tools": false },
+    "directVoice": { "policy": "realtime", "priority": "on" },
+    "handoff": { "policy": "routed", "default": "sol", "priority": "auto" },
+    "interpersonal": "astra",
+    "releaseExperiments": false,
+    "maxParallelWorkers": 6,
+    "noDelegate": ["luna"]
+  },
+  "surfaces": [
+    "discord",
+    "discord-voice",
+    "speaker",
+    "clock",
+    "glasses",
+    "tv",
+    "t3",
+    "peer",
+    "wave",
+    "scheduled",
+    "event"
+  ],
+  "prefixBytes": { "chat": 23000, "scheduled": 7000, "voice": 8000, "voiceWorker": 10000 },
+  "memory": {
+    "feedbackMonthlyUsd": 1,
+    "feedbackCandidates": 40,
+    "maxPreparations": 2,
+    "alwaysInjectLocation": false
+  },
+  "work": {
+    "reconcileSeconds": 300,
+    "needsOwnerDays": 7,
+    "handoffCalls": 8,
+    "tripwireCalls": 20,
+    "tripwireMinutes": 10
+  },
+  "permissions": {
+    "explicit": ["communicate", "publish", "spend"],
+    "root": "live-operator-only",
+    "maxObjectionSeconds": 300,
+    "peerRounds": 3,
+    "peerSlots": 3
+  },
+  "attention": { "maxOrdinaryDecisions": 3, "defaultBatch": "goodnight", "repeatIgnored": false },
+  "morning": {
+    "start": "05:15",
+    "dmBy": "06:45",
+    "wake": "07:00",
+    "qrDays": 30,
+    "notion": false,
+    "contactsPerDay": 1,
+    "contactCooldownDays": { "acted": 21, "noAction": 45 }
+  },
+  "jobs": {
+    "maxRepairsPer24h": 3,
+    "watcherStaleMinutes": 30,
+    "coreEscalationHours": 72,
+    "backgroundEscalationDays": 14
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "directory": "/var/lib/attache-guard",
+  "wake": {
+    "expected": "/run/attache-proof/next-workday.json",
+    "proof": "/run/attache-proof/armed.json"
+  },
+  "criticalBackups": [
+    {"receipt": "/var/lib/attache-proof/snapshot.json", "intervalMs": 86400000},
+    {"receipt": "/var/lib/attache-proof/archive.json", "intervalMs": 604800000}
+  ],
+  "cache": {"mount": "/mnt/cache"}
+}

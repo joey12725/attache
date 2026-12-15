@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "about": "Example live inputs for the morning report. Account ids are Composio Connect connection ids (not secrets); replace these placeholders with your own. Credentials resolve from ~/.config/attache/secrets/ or the lab vault at run time. Adjustable defaults; see docs/configuration.md.",
+  "zone": "UTC",
+  "city": "Riverton",
+  "calendar": ["ca_example_calendar"],
+  "gmail": ["ca_example_mail"],
+  "spotify": "ca_example_music",
+  "planeWeb": "https://plane.example.com",
+  "planeProject": "DEMO",
+  "assistantThreads": ["Attaché"],
+  "interests": ["live music", "local meetups", "maker and DIY nights", "board games", "outdoor events"],
+  "eventHorizonDays": 21,
+  "newsLookbackHours": 28
+}

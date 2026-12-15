@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "private": "~/.config/attache/lab.env",
+  "vault": {
+    "url": "env:ATTACHE_LAB_VAULT_URL|https://vault.example.invalid",
+    "login": "~/.config/attache/vault-login.env",
+    "projectId": "env:ATTACHE_LAB_VAULT_PROJECT",
+    "environment": "env:ATTACHE_LAB_VAULT_ENV|prod",
+    "paths": ["/runtime/attache"],
+    "handles": {
+      "memory": {
+        "name": "MEMORY_AGENT_TOKEN"
+      },
+      "proxy": {
+        "name": "MODEL_PROXY_API_KEY"
+      },
+      "plane": {
+        "name": "PLANE_API_KEY"
+      },
+      "glasses": {
+        "name": "GLASSES_TOKEN"
+      }
+    }
+  },
+  "memory": {
+    "base": "env:ATTACHE_LAB_MEMORY_URL|https://memory.example.invalid/",
+    "credential": "memory",
+    "owners": "env:ATTACHE_LAB_OWNER_HANDLES|owner",
+    "windowDays": {
+      "before": 30,
+      "after": 7
+    }
+  },
+  "provider": "codex-subscription",
+  "effects": "dry-run",
+  "services": {
+    "proxy": {
+      "base": "env:ATTACHE_LAB_PROXY_URL|https://proxy.example.invalid/",
+      "credential": "proxy"
+    },
+    "home": {
+      "base": "env:ATTACHE_LAB_HOME_URL|https://home.example.invalid/"
+    },
+    "seerr": {
+      "base": "env:ATTACHE_LAB_SEERR_URL|https://seerr.example.invalid/"
+    },
+    "sonarr": {
+      "base": "env:ATTACHE_LAB_SONARR_URL|https://sonarr.example.invalid/"
+    },
+    "radarr": {
+      "base": "env:ATTACHE_LAB_RADARR_URL|https://radarr.example.invalid/"
+    },
+    "lidarr": {
+      "base": "env:ATTACHE_LAB_LIDARR_URL|https://lidarr.example.invalid/"
+    },
+    "kavita": {
+      "base": "env:ATTACHE_LAB_KAVITA_URL|https://kavita.example.invalid/"
+    },
+    "audiobookshelf": {
+      "base": "env:ATTACHE_LAB_AUDIOBOOKSHELF_URL|https://audiobookshelf.example.invalid/"
+    },
+    "dawarich": {
+      "base": "env:ATTACHE_LAB_DAWARICH_URL|https://dawarich.example.invalid/"
+    },
+    "plane": {
+      "base": "env:ATTACHE_LAB_PLANE_URL|https://plane.example.invalid/api/v1/",
+      "credential": "plane",
+      "workspace": "example"
+    },
+    "glasses": {
+      "base": "env:ATTACHE_LAB_GLASSES_URL|https://glasses.example.invalid/",
+      "credential": "glasses"
+    },
+    "beeper": {
+      "base": "env:ATTACHE_LAB_BEEPER_URL|https://beeper.example.invalid/"
+    }
+  },
+  "output": "runs/lab"
+}

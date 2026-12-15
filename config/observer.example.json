@@ -1,0 +1,21 @@
+{
+  "port": 7451,
+  "guards": ["wake-ready", "backup-window", "cache-space"],
+  "tokens": {
+    "host": "/run/attache-keys/host",
+    "alarm": "/run/attache-keys/alarm",
+    "evaluator": "/run/attache-keys/evaluator",
+    "egress": "/run/attache-keys/egress",
+    "docker": "/run/attache-keys/docker",
+    "canary": "/run/attache-keys/canary",
+    "drill": "/run/attache-keys/drill",
+    "wake-ready": "/run/attache-keys/wake-ready",
+    "backup-window": "/run/attache-keys/backup-window",
+    "cache-space": "/run/attache-keys/cache-space",
+    "status": "/run/attache-keys/status",
+    "alert": "/run/attache-keys/alert",
+    "maintenance": "/run/attache-keys/maintenance"
+  },
+  "alert": "https://alerts.example.invalid/urgent",
+  "maintenance": "https://secondary.example.invalid/maintenance"
+}

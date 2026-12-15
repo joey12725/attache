@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "about": "Owner-adjustable defaults for proactive work selection and reach-out suggestions. Tune the weights to the owner's own ratings of past proactive items. See docs/configuration.md.",
+  "selection": {
+    "floor": 0.5,
+    "dailyCap": 3,
+    "topicWindowDays": 14,
+    "topicRepeatPenalty": 1.25,
+    "topicOverlapWords": 2,
+    "t3": {
+      "lookbackDays": 21,
+      "overlapWords": 2,
+      "penalty": 3
+    }
+  },
+  "weights": {
+    "explicitAsk": 2.5,
+    "ownIntent": 1.25,
+    "ownerIn": 1.5,
+    "mentioned": 2.5,
+    "moneyHealth": 1.25,
+    "clearCall": 0.5,
+    "identify": 1,
+    "overheard": -2,
+    "uncommitted": -1.25,
+    "othersOnly": -1,
+    "safety": -0.75,
+    "unusedTool": -1,
+    "alreadyHandled": -1.5
+  },
+  "categories": {
+    "Stated intention": 0.75,
+    "Opportunity": 0.75,
+    "Group plans": 0,
+    "Project unblocker": 0,
+    "Buying research": 0,
+    "Life admin": 0,
+    "Trip & event prep": -0.25,
+    "Answered question": 0,
+    "Buildable idea": -0.75
+  },
+  "deliverable": {
+    "requiredFor": ["build", "research"],
+    "acceptedKinds": ["page", "artifact", "runnable"]
+  },
+  "reachout": {
+    "limit": 15,
+    "minTwoWayMonths": 2,
+    "minExchanges": 20,
+    "inPersonHalf": 6,
+    "busyPerWeek": 10,
+    "declineFloor": 0.35,
+    "unresolvedFactor": 0.75,
+    "inPersonWeights": {
+      "speaker": 1,
+      "mentioned": 0.33,
+      "calendar": 2,
+      "meetups": 1
+    },
+    "stall": {
+      "minDays": 2,
+      "maxDays": 21,
+      "minTurns": 6,
+      "lookbackDays": 10
+    },
+    "weights": {
+      "decline": 1,
+      "quiet": 0.6,
+      "stall": 1.4
+    }
+  }
+}

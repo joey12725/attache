@@ -1,0 +1,79 @@
+{
+  "version": "1.9.1",
+  "requests": [
+    {
+      "id": "probe0",
+      "type": "get_state"
+    },
+    {
+      "id": "probe1",
+      "type": "get_available_models"
+    },
+    {
+      "id": "probe2",
+      "type": "get_commands"
+    },
+    {
+      "id": "probe3",
+      "type": "get_messages"
+    },
+    {
+      "id": "probe4",
+      "type": "abort"
+    }
+  ],
+  "captured": [
+    {
+      "id": "probe0",
+      "type": "response",
+      "command": "get_state",
+      "success": true,
+      "fields": [
+        "autoCompactionEnabled",
+        "followUpMode",
+        "isCompacting",
+        "isStreaming",
+        "messageCount",
+        "model",
+        "pendingMessageCount",
+        "sessionId",
+        "steeringMode",
+        "thinkingLevel"
+      ]
+    },
+    {
+      "id": "probe1",
+      "type": "response",
+      "command": "get_available_models",
+      "success": true,
+      "fields": [
+        "models"
+      ]
+    },
+    {
+      "id": "probe2",
+      "type": "response",
+      "command": "get_commands",
+      "success": true,
+      "fields": [
+        "commands"
+      ]
+    },
+    {
+      "id": "probe3",
+      "type": "response",
+      "command": "get_messages",
+      "success": true,
+      "fields": [
+        "messages"
+      ]
+    },
+    {
+      "id": "probe4",
+      "type": "response",
+      "command": "abort",
+      "success": true,
+      "fields": []
+    }
+  ]
+}

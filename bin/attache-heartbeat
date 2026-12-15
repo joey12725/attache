@@ -1,0 +1,39 @@
+#!/bin/sh
+# Host-only sender. Each route has one private curl config. No application,
+# container, syslog, DNS inventory or personal payload is required here.
+set -eu
+umask 077
+test "$#" -ge 2 || exit 2
+now=$(date +%s)
+case "$1" in
+  host) ok=true ;;
+  docker) if [ -S /var/run/docker.sock ] && timeout 4 docker info >/dev/null 2>&1; then ok=true; else ok=false; fi ;;
+  wake-ready|backup-window|cache-space)
+    test "$#" -eq 3 || exit 2
+    test -f "$3" && ! test -L "$3" || exit 2
+    test "$(stat -c '%a' "$3")" = 600
+    test "$(stat -c '%s' "$3")" -le 8
+    stamp=$(stat -c '%Y' "$3")
+    age=$((now-stamp))
+    test "$age" -ge 0 && test "$age" -lt 150 || exit 2
+    case "$(cat "$3")" in ok) ok=true;; failed) ok=false;; *) exit 2;; esac ;;
+  alarm|evaluator|egress|canary|drill)
+    test "$#" -eq 3 || exit 2
+    ok=false
+    case "$1" in canary) seconds=3900;; drill) seconds=90000;; egress) seconds=900;; *) seconds=150;; esac
+    if test -f "$3" && ! test -L "$3"; then
+      stamp=$(stat -c '%Y' "$3")
+      age=$((now-stamp))
+      if [ "$age" -ge 0 ] && [ "$age" -lt "$seconds" ]; then ok=true; fi
+    fi ;;
+  *) exit 2 ;;
+esac
+test -f "$2" && ! test -L "$2" || exit 2
+test "$(stat -c '%a' "$2")" = 600
+payload=$(printf '{"kind":"%s","at":%s000,"ok":%s}' "$1" "$now" "$ok")
+receipt=$(printf '%s' "$payload" |
+  curl -q --config "$2" --proto '=https' --no-location --no-verbose --max-time 7 --silent --fail \
+    --max-filesize 256 --output - --write-out '%{http_code}' --header 'Content-Type: application/json' \
+    --header 'X-Attache-Receipt: v1' --data-binary @-)
+expected=$(printf '{"accepted":true,"kind":"%s","at":%s000,"ok":%s}200' "$1" "$now" "$ok")
+test "$receipt" = "$expected"
