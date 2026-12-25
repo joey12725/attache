@@ -1,0 +1,78 @@
+[
+[
+"hook1",
+"Meet Attaché. It's an AI helper, and it packs light."
+],
+[
+"hook2",
+"We tested it against another AI helper, called Hermes Agent."
+],
+[
+"tok1",
+"AI reads in little pieces, called tokens. More tokens means more time, and more money."
+],
+[
+"tok2",
+"To ask one short question, Hermes sends more than eleven thousand tokens."
+],
+[
+"tok3",
+"Attaché sends about two thousand."
+],
+[
+"race1",
+"Now, let's race. Same computer. Same question. Go!"
+],
+[
+"race2",
+"Attaché answers in less than one second. Hermes takes more than two."
+],
+[
+"race3",
+"And Attaché makes the computer do less than half the work."
+],
+[
+"light1",
+"Some jobs don't need AI at all. Say, turn off the bedroom lights."
+],
+[
+"light2",
+"Done. It used zero tokens. And there's no AI in the way to tell you no."
+],
+[
+"rule1",
+"For bigger jobs, its rules are simple. If you ask for something, do it. Don't give a lecture."
+],
+[
+"int1",
+"Changed your mind? Just say so, even while it's working."
+],
+[
+"int2",
+"You said Saturday, but you meant Sunday? Attaché drops the old plan, and makes the new one."
+],
+[
+"int3",
+"We even restarted it twice in the middle. It still made one page, for the right day."
+],
+[
+"lean1",
+"It's built small, too. This is all of Attaché's code."
+],
+[
+"lean2",
+"And this is Hermes. It's more than eight times as tall."
+],
+[
+"pers1",
+"But small doesn't mean boring. Attaché cheers when things go right. It says sorry when it messes up."
+],
+[
+"pers2",
+"It can even put on a morning show, all about your day."
+],
+[
+"end1",
+"Attaché. It packs light, moves fast, and listens to you."
+]
+]
